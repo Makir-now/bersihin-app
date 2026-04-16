@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Jadwal Pengangkutan</h2>
+
+{% for j in data %}
+<div class="card">
+    <h3>{{ j.wilayah }}</h3>
+    <p>{{ j.hari }} - {{ j.jam }}</p>
+</div>
+{% endfor %}
+
+{% endblock %}

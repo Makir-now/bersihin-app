@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <h1>🌍 Laporkan Sampah Sekarang</h1>
+    <p>Bantu lingkungan tetap bersih dan sehat 🌿</p>
+</section>
+
+<div class="card">
+    <h3>📝 Form Laporan Sampah</h3>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="text" name="nama" placeholder="Nama Anda" required>
+        <textarea name="deskripsi" placeholder="Deskripsi lokasi dan kondisi sampah" required></textarea>
+        <input type="file" name="foto" accept="image/*" required>
+        <button type="submit">📤 Kirim Laporan</button>
+    </form>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ laporan_count }}</div>
+        <div class="stat-label">Laporan Masuk</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ selesai_count }}</div>
+        <div class="stat-label">Selesai Ditangani</div>
+    </div>
+</div>
+
+{% endblock %}

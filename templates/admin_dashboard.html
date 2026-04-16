@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero">
+    <h1>👋 Selamat Datang, Admin!</h1>
+    <p>Kelola laporan, petugas, dan jadwal pengangkutan sampah</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ laporan_count }}</div>
+        <div class="stat-label">Total Laporan</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ petugas_count }}</div>
+        <div class="stat-label">Total Petugas</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ jadwal_count }}</div>
+        <div class="stat-label">Jadwal Aktif</div>
+    </div>
+</div>
+
+<h2>📋 Daftar Laporan</h2>
+<div class="cards-grid">
+    {% for laporan in laporans %}
+    <div class="card">
+        <h3>{{ laporan.nama }}</h3>
+        <p>{{ laporan.deskripsi }}</p>
+        {% if laporan.foto_url %}
+        <img src="{{ laporan.foto_url }}" alt="Foto Laporan">
+        {% endif %}
+        <span class="badge {{ laporan.status }}">{{ laporan.status }}</span>
+        
+        <div class="assign-section" style="margin-top: 1rem;">
+            <form method="POST" action="/admin/assign_petugas/{{ laporan.id }}">
+                <select name="petugas_id" required>
+                    <option value="">Pilih Petugas</option>
+                    {% for petugas in petugas_list %}
+                    <option value="{{ petugas.id }}">{{ petugas.nama }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn-sm">Assign Petugas</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

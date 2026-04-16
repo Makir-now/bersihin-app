@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>👥 Kelola Petugas Kebersihan</h2>
+
+<div class="card">
+    <h3>Tambah Petugas Baru</h3>
+    <form method="POST" action="/admin/tambah_petugas" enctype="multipart/form-data">
+        <input type="text" name="nama" placeholder="Nama Petugas" required>
+        <input type="file" name="foto" accept="image/*">
+        <button type="submit">➕ Tambah Petugas</button>
+    </form>
+</div>
+
+<h3>📋 Daftar Petugas</h3>
+<div class="cards-grid">
+    {% for petugas in petugas %}
+    <div class="card">
+        {% if petugas.foto %}
+        <img src="{{ petugas.foto }}" alt="{{ petugas.nama }}" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; margin: 0 auto 1rem auto; display: block;">
+        {% endif %}
+        <h3 style="text-align: center;">{{ petugas.nama }}</h3>
+        <form method="POST" action="/admin/hapus_petugas/{{ petugas.id }}" style="margin-top: 1rem;">
+            <button type="submit" class="btn-sm btn-danger">🗑 Hapus</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

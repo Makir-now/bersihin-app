@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>📋 Semua Laporan Sampah</h2>
+
+{% if data %}
+<div class="cards-grid">
+    {% for laporan in data %}
+    <div class="card">
+        <h3>👤 {{ laporan.nama }}</h3>
+        <p>{{ laporan.deskripsi }}</p>
+        {% if laporan.foto_url %}
+        <img src="{{ laporan.foto_url }}" alt="Foto Sampah">
+        {% endif %}
+        <span class="badge {{ laporan.status }}">{{ laporan.status }}</span>
+        {% if laporan.petugas_nama %}
+        <p style="margin-top: 0.5rem;">👨‍🔧 Ditangani oleh: {{ laporan.petugas_nama }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card center">
+    <p style="text-align: center;">Belum ada laporan. Jadi yang pertama melapor! 🌟</p>
+</div>
+{% endif %}
+
+{% endblock %}
